@@ -1,0 +1,823 @@
+{
+  "profile": {
+    "name": "Kartik Jayram Jondhalekar",
+    "title": "Full-Stack Software Engineer",
+    "location": "Philadelphia, PA",
+    "tagline": "Building responsive UIs and scalable backend systems that users feel.",
+    "bio": "Full-stack software engineer with 3+ years building enterprise web platforms, REST APIs, and AI-integrated workflows across .NET, Node.js, React, and Angular on AWS and Azure. Sole developer of a production title and escrow platform serving 10+ partner organizations and 1,000+ users, including Claude-powered MCP assistants, SSO, and RBAC. Previously delivered finance and payroll systems for 50,000+ employees across 3 countries at Chevron with L3 production support. M.S. in Computer Science from Northeastern University (Dec 2025).",
+    "contact": {
+      "email": "kj.jondhalekar@gmail.com",
+      "phone": "(857) 294-5334",
+      "github": "https://github.com/KartikJondhalekar",
+      "linkedin": "https://www.linkedin.com/in/kartik-jondhalekar/"
+    }
+  },
+  "mindset": {
+    "title": "How I Think",
+    "sections": [
+      {
+        "id": "debugging",
+        "title": "Debugging Complex Issues",
+        "description": "I start with the hypothesis that breaks first—not the one I want to be true. I instrument, isolate, and reproduce before I theorize. Distributed systems fail in non-obvious ways, so I look at logs, traces, and metrics in parallel, not sequentially.",
+        "approach": [
+          "Reproduce the failure in isolation",
+          "Identify the fault boundary (service, network, data layer)",
+          "Check observability signals: logs, metrics, distributed traces",
+          "Form testable hypotheses, validate with minimal changes",
+          "Document findings for future engineers"
+        ]
+      },
+      {
+        "id": "tradeoffs",
+        "title": "Evaluating Trade-offs",
+        "description": "Every decision is a trade-off. Speed vs. correctness. Abstraction vs. simplicity. Build vs. buy. I evaluate trade-offs by asking: What's the cost of being wrong? What's the cost of changing course later? Can we test the assumption cheaply?",
+        "approach": [
+          "Define the constraint: time, reliability, cost, complexity",
+          "Identify what you're optimizing for (and what you're not)",
+          "Consider reversibility—can we undo this decision later?",
+          "Bias toward simplicity unless complexity is justified",
+          "Document the decision and revisit when context changes"
+        ]
+      },
+      {
+        "id": "unfamiliar",
+        "title": "Approaching Unfamiliar Systems",
+        "description": "I don't pretend to understand a system I've never touched. I start by reading the code, tracing request paths, and understanding failure modes. I ask: Where does data flow? What happens when things break? Who depends on this?",
+        "approach": [
+          "Read the README, then read the code",
+          "Trace a request end-to-end (logs, metrics, code)",
+          "Identify dependencies and failure points",
+          "Run the system locally, break it intentionally",
+          "Ask questions early, document learnings"
+        ]
+      },
+      {
+        "id": "speed-quality",
+        "title": "Balancing Speed vs. Quality",
+        "description": "Shipping fast matters. Shipping broken code matters more—but in the wrong direction. I bias toward incremental delivery: ship small, observable changes that can be rolled back. Quality isn't perfection; it's meeting the reliability bar for the use case.",
+        "approach": [
+          "Scope features into shippable increments",
+          "Prioritize testability and observability over premature optimization",
+          "Use feature flags for risky changes",
+          "Define 'done' based on the reliability requirement, not ideal state",
+          "Iterate based on production signals, not assumptions"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "tier": 1,
+      "visible": true,
+      "github": null,
+      "demo": null,
+      "id": "title-escrow-platform",
+      "title": "Title & Escrow Order Platform",
+      "subtitle": "B2B/B2C order platform built solo, live for 10+ partner organizations and 1,000+ users",
+      "technologies": [
+        "Nest.js",
+        "React",
+        "AWS Lambda",
+        "API Gateway",
+        "Cognito",
+        "DynamoDB",
+        "RDS",
+        "Entra ID SSO",
+        "Claude",
+        "MCP",
+        "C#/.NET",
+        "Jest"
+      ],
+      "domain": "Full-Stack · AI · Cloud",
+      "category": "fullstack",
+      "summary": "Sole-developer title and escrow platform with SSO, RBAC and Claude-powered MCP assistants, live since Dec 2026 and replacing a proposed 3-year vendor contract.",
+      "problem": "The business was facing a proposed 3-year external vendor contract for title and escrow ordering. Clients needed to place and sign orders online, and staff needed those orders to land directly in the title production system.",
+      "constraints": [
+        "Sole developer, end to end",
+        "Sensitive data: wire instructions, documents, PII",
+        "SSO limited to approved tenants",
+        "Orders must flow into the existing title production system (SoftPro)"
+      ],
+      "decisions": [
+        {
+          "decision": "Idempotent endpoints with RBAC-scoped views",
+          "rationale": "Safe retries on order actions, and separate views for clients and internal staff."
+        },
+        {
+          "decision": "Microsoft Entra ID SSO limited to approved tenants, plus KMS, WAF, audit logging and GuardDuty file scans",
+          "rationale": "Layered protection for sensitive financial documents and uploads."
+        },
+        {
+          "decision": "Claude chatbot on a custom MCP server with role-based data scoping, prompt-injection filtering and PII redaction",
+          "rationale": "Answers title-industry and order questions without exposing data outside the user's role."
+        },
+        {
+          "decision": "Deterministic title quote estimates",
+          "rationale": "Quotes are computed from state, county, township, order category and property attributes, so they are predictable rather than model-generated."
+        }
+      ],
+      "outcomes": [
+        "Live since Dec 2026 for 10+ partner organizations and 1,000+ users",
+        "Eliminated the need for a proposed 3-year external vendor contract",
+        "AI email triage classifies and routes email with 98% accuracy across 120+ emails",
+        "Earned an extension from 3 to 6 months after presenting to leadership"
+      ],
+      "improvements": [
+        "Extend the MCP assistants to cover more of the order lifecycle",
+        "Broaden test coverage beyond core flows",
+        "Track feature adoption trends over time in the usage dashboard"
+      ],
+      "architecture": {
+        "overview": "Serverless AWS backend with a React client, Entra ID SSO, and Claude assistants reaching order data through custom MCP servers.",
+        "components": [
+          "Nest.js API on AWS Lambda + API Gateway",
+          "React UI served through S3 + CloudFront",
+          "Cognito and Microsoft Entra ID SSO",
+          "DynamoDB and RDS for application data",
+          "Custom MCP server behind the web chatbot and a WPF desktop app (C#/.NET)",
+          "Integrations: DocuSign, CertifID, Google Address Validation and Maps, SoftPro Select API",
+          "Python + Power Automate + Microsoft Graph email triage"
+        ],
+        "dataFlow": "Client → CloudFront → API Gateway → Lambda (Nest.js) → DynamoDB/RDS → title production system"
+      }
+    },
+    {
+      "tier": 1,
+      "visible": true,
+      "github": null,
+      "demo": null,
+      "id": "newsletter-builder",
+      "title": "Newsletter Builder Platform",
+      "subtitle": "Internal tool that lets non-technical editors build production-ready HTML newsletters",
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT",
+        "dnd-kit"
+      ],
+      "domain": "Full-Stack · Web Applications",
+      "category": "fullstack",
+      "summary": "Block-based newsletter editor with invite-only auth and template guardrails, removing developers from recurring newsletter work.",
+      "problem": "Recurring newsletters required developer involvement. Marketing Editors needed to assemble, preview, validate and export production-ready HTML themselves.",
+      "constraints": [
+        "Non-technical users",
+        "Output must stay on approved fonts, colors and layout widths",
+        "Controlled access with defined roles"
+      ],
+      "decisions": [
+        {
+          "decision": "Invite-based authentication with JWT, two roles and user lifecycle states",
+          "rationale": "Admin and Marketing Editor roles, with Pending, Active and Suspended states, keep access controlled."
+        },
+        {
+          "decision": "3-panel block editor with drag-and-drop (dnd-kit) and per-block configuration",
+          "rationale": "Editors compose content visually instead of editing HTML."
+        },
+        {
+          "decision": "Template guardrails and debounced autosave",
+          "rationale": "Guardrails keep output on-brand, and autosave protects work in progress."
+        }
+      ],
+      "outcomes": [
+        "Removed developer involvement from recurring content workflows",
+        "Editors can assemble, preview, validate and export HTML newsletters on their own",
+        "Shipped working with the UX team and Product and Project managers"
+      ],
+      "improvements": [
+        "Add version history for newsletters",
+        "Add reusable block libraries across newsletters"
+      ],
+      "architecture": {
+        "overview": "React front end with an Express API and MongoDB.",
+        "components": [
+          "React 3-panel block editor (dnd-kit)",
+          "Express API with JWT auth and role checks",
+          "MongoDB for users, roles and newsletter content",
+          "HTML export with template validation"
+        ],
+        "dataFlow": "Editor UI → Express API → MongoDB → validated HTML export"
+      }
+    },
+    {
+      "id": "ask-chinook",
+      "title": "Ask Chinook",
+      "subtitle": "Natural language to SQL system with safety-first AI execution",
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express",
+        "OpenAI",
+        "LangChain",
+        "LangSmith",
+        "SQLite"
+      ],
+      "domain": "AI · Developer Tools · Data Access",
+      "category": "ai",
+      "tier": 1,
+      "visible": true,
+      "github": "https://github.com/KartikJondhalekar",
+      "demo": null,
+      "summary": "Natural-language-to-SQL web app over an 11-table schema with read-only execution, 2-layer query validation, and sub-2-second responses.",
+      "problem": "Non-technical users struggled to query relational databases safely and efficiently without SQL expertise.",
+      "constraints": [
+        "Strict read-only database access (no mutations)",
+        "Preventing unsafe or destructive queries",
+        "AI observability and reliability",
+        "Low latency for interactive queries"
+      ],
+      "decisions": [
+        {
+          "decision": "Enforce SELECT-only execution at execution layer",
+          "rationale": "Security by design, not by prompt engineering. Even if LLM generates DROP or UPDATE, execution layer blocks it."
+        },
+        {
+          "decision": "Server-side API key handling",
+          "rationale": "API keys never touch client. Reduces attack surface and prevents key leakage in browser dev tools."
+        },
+        {
+          "decision": "Integrated LangSmith for observability",
+          "rationale": "LLM failures are opaque. LangSmith provides latency metrics, token usage, and prompt/response pairs for debugging."
+        },
+        {
+          "decision": "Used LangChain for prompt management",
+          "rationale": "Keeps prompt logic modular and testable. Easier to iterate on prompt structure without redeploying."
+        }
+      ],
+      "outcomes": [
+        "Converts natural-language questions into read-only SQL over an 11-table schema with sub-2-second responses",
+        "Enforced SELECT-only access with 2-layer query validation",
+        "Server-side secret handling keeps API keys out of the client",
+        "LangSmith traces and latency metrics enabled faster debugging and performance iteration"
+      ],
+      "improvements": [
+        "Add query result caching to reduce redundant LLM calls",
+        "Implement feedback loop (user marks correct/incorrect results)",
+        "Support multi-turn conversations for query refinement",
+        "Add schema-aware context to improve query accuracy"
+      ],
+      "architecture": {
+        "overview": "Three-tier architecture with validation layer between LLM and database execution.",
+        "components": [
+          "Frontend: React + TypeScript for query input and results",
+          "API Layer: Express server handling LLM calls and SQL execution",
+          "Validation Layer: Query parser blocking non-SELECT operations",
+          "LangChain: Prompt construction and LLM orchestration",
+          "LangSmith: Observability, tracing, and debugging"
+        ],
+        "dataFlow": "User query → API → LangChain → OpenAI → SQL generation → Validation → Execution → Results → Frontend"
+      }
+    },
+    {
+      "id": "f1-gpt",
+      "title": "F1-GPT",
+      "subtitle": "AI-powered Formula 1 knowledge system using Retrieval Augmented Generation",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "OpenAI",
+        "Vercel AI SDK",
+        "AstraDB",
+        "RAG",
+        "TailwindCSS"
+      ],
+      "domain": "AI · LLM · Full-Stack",
+      "category": "ai",
+      "tier": 1,
+      "visible": true,
+      "github": "https://github.com/KartikJondhalekar",
+      "demo": null,
+      "summary": "RAG chatbot over 20,000+ Formula 1 records spanning 70+ seasons, streaming answers in about 3 seconds to first token.",
+      "problem": "Static content and search-based systems failed to deliver real-time, context-aware Formula 1 insights.",
+      "constraints": [
+        "Low-latency responses for interactive chat",
+        "High relevance and accuracy requirements",
+        "Scalable AI architecture",
+        "Preventing hallucinations on factual data"
+      ],
+      "decisions": [
+        {
+          "decision": "Implemented vector similarity search with embeddings",
+          "rationale": "Converts racing data to embeddings, enabling semantic search. Retrieves most relevant context for each query."
+        },
+        {
+          "decision": "Designed RAG pipelines for context injection",
+          "rationale": "Grounds LLM responses in retrieved documents. Significantly reduces hallucinations compared to prompt-only approaches."
+        },
+        {
+          "decision": "Real-time streaming AI responses",
+          "rationale": "Improves perceived performance. Users see responses as they're generated rather than waiting for complete answers."
+        },
+        {
+          "decision": "Modern UI with TailwindCSS",
+          "rationale": "Responsive design with utility-first CSS. Fast development without custom CSS overhead."
+        }
+      ],
+      "outcomes": [
+        "Retrieval over 20,000+ Formula 1 records spanning 70+ seasons",
+        "Streams answers in about 3 seconds to first token",
+        "Deployed on Vercel with vector search in AstraDB",
+        "Grounding in retrieved data reduces hallucinations compared to prompt-only LLMs"
+      ],
+      "improvements": [
+        "Add citation links to source documents",
+        "Implement conversation memory for follow-up questions",
+        "Cache embeddings for frequently accessed data",
+        "Add feedback mechanism to improve retrieval quality"
+      ],
+      "architecture": {
+        "overview": "RAG architecture combining vector search, LLM generation, and streaming responses.",
+        "components": [
+          "Vector Database: Stores F1 data as embeddings for semantic search",
+          "Retrieval Layer: Finds relevant context via similarity search",
+          "LLM Generation: OpenAI generates responses grounded in retrieved data",
+          "Streaming API: Real-time token streaming to frontend",
+          "Frontend: React + TailwindCSS with real-time UI updates"
+        ],
+        "dataFlow": "User query → Embedding → Vector search → Context retrieval → LLM prompt → Streaming response → Frontend"
+      }
+    },
+    {
+      "tier": 1,
+      "visible": true,
+      "github": null,
+      "demo": null,
+      "id": "cve-intelligence",
+      "title": "CVE Intelligence System",
+      "subtitle": "Go microservices streaming 50,000+ CVE records through Kafka into PostgreSQL",
+      "technologies": [
+        "Go",
+        "Kafka",
+        "PostgreSQL",
+        "AWS EKS",
+        "Terraform",
+        "Prometheus"
+      ],
+      "domain": "Cloud · Distributed Systems · Backend",
+      "category": "cloud",
+      "summary": "Architected 4 Go microservices with a 3-person team, streaming 50,000+ CVE records through Kafka into PostgreSQL on Terraform-provisioned EKS.",
+      "problem": "CVE data arrives as a high-volume stream that has to be ingested, processed and stored reliably.",
+      "constraints": [
+        "Team of 3",
+        "50,000+ records to stream",
+        "Infrastructure defined as code",
+        "Services must be observable"
+      ],
+      "decisions": [
+        {
+          "decision": "4 Go microservices connected through Kafka",
+          "rationale": "Decouples stages of the pipeline so each service can be developed and scaled on its own."
+        },
+        {
+          "decision": "AWS EKS provisioned with Terraform",
+          "rationale": "Repeatable infrastructure instead of manual setup."
+        },
+        {
+          "decision": "Prometheus monitoring",
+          "rationale": "Visibility into service health."
+        }
+      ],
+      "outcomes": [
+        "Streamed 50,000+ CVE records through Kafka into PostgreSQL",
+        "Delivered 4 Go microservices with a 3-person team",
+        "Provisioned EKS infrastructure with Terraform and monitored it with Prometheus"
+      ],
+      "improvements": [
+        "Add alerting rules on top of the Prometheus metrics",
+        "Add replay tooling for failed records"
+      ],
+      "architecture": {
+        "overview": "Event-driven pipeline of Go services on Kubernetes.",
+        "components": [
+          "4 Go microservices",
+          "Kafka topics between services",
+          "PostgreSQL storage",
+          "AWS EKS cluster provisioned by Terraform",
+          "Prometheus monitoring"
+        ],
+        "dataFlow": "CVE source → Go services → Kafka → PostgreSQL"
+      }
+    },
+    {
+      "id": "event-rsvp",
+      "title": "Event RSVP Platform",
+      "subtitle": "Fully serverless event management application on AWS",
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "AWS Lambda",
+        "API Gateway",
+        "RDS",
+        "MySQL",
+        "DynamoDB",
+        "S3",
+        "CloudFront",
+        "CloudWatch"
+      ],
+      "domain": "Cloud · Serverless · Full-Stack",
+      "category": "cloud",
+      "tier": 2,
+      "visible": true,
+      "github": "https://github.com/KartikJondhalekar",
+      "demo": null,
+      "summary": "Solo-built serverless event system: 8 REST endpoints across 7 AWS services.",
+      "problem": "Traditional server-based event systems were costly to scale and maintain for variable traffic patterns.",
+      "constraints": [
+        "Spiky traffic loads (event announcements)",
+        "Minimal infrastructure management",
+        "Secure public-facing APIs",
+        "Cost-effective for low baseline traffic"
+      ],
+      "decisions": [
+        {
+          "decision": "API Gateway + Lambda for compute",
+          "rationale": "Pay-per-request pricing. No idle costs. Automatic scaling for traffic spikes. Zero server management."
+        },
+        {
+          "decision": "DynamoDB for RSVP data, RDS for event metadata",
+          "rationale": "DynamoDB handles high-velocity RSVP writes. RDS provides relational structure for event data with complex queries."
+        },
+        {
+          "decision": "S3 + CloudFront for frontend hosting",
+          "rationale": "Static site hosting with global CDN. Minimal costs."
+        },
+        {
+          "decision": "IAM-based access control",
+          "rationale": "Leverage AWS-managed authentication. No custom auth code. Improved security posture."
+        }
+      ],
+      "outcomes": [
+        "Delivered 8 REST endpoints across 7 AWS services (Lambda, API Gateway, RDS, DynamoDB, S3, CloudFront, CloudWatch)",
+        "Built and shipped solo, end to end",
+        "Scales automatically with demand through managed services",
+        "Minimal infrastructure to operate"
+      ],
+      "improvements": [
+        "Add email notifications via SNS/SES",
+        "Implement rate limiting for spam prevention",
+        "Add analytics dashboard for organizers",
+        "Support multi-event management"
+      ],
+      "architecture": {
+        "overview": "Fully serverless architecture using AWS managed services. No EC2 instances or container orchestration.",
+        "components": [
+          "API Gateway: REST endpoints, request validation, throttling",
+          "Lambda Functions: Business logic for RSVP operations",
+          "DynamoDB: High-throughput RSVP data storage",
+          "RDS: Event metadata with relational integrity",
+          "S3 + CloudFront: Static hosting with global CDN"
+        ],
+        "dataFlow": "User → CloudFront → API Gateway → Lambda → DynamoDB/RDS → Response → CloudFront → User"
+      }
+    },
+    {
+      "id": "epayslip",
+      "title": "Payslip Portal",
+      "subtitle": "Secure payroll platform optimized by removing legacy reporting dependencies",
+      "technologies": [
+        ".NET WebForms",
+        ".NET 6",
+        "Angular 15",
+        "Azure",
+        "MSAL",
+        "Crystal Reports"
+      ],
+      "domain": "Enterprise · Security · Cost Optimization",
+      "category": "enterprise",
+      "tier": 2,
+      "visible": true,
+      "github": null,
+      "demo": null,
+      "summary": "Rebuilt as the sole engineer: load time cut from about 10 seconds to under 2 seconds, with a licensed legacy reporting tool replaced by 4 report templates.",
+      "problem": "Payroll reporting relied on expensive, tightly coupled legacy tools that increased operational cost and complexity.",
+      "constraints": [
+        "High data sensitivity (PII, payroll data)",
+        "Enterprise authentication requirements",
+        "Zero disruption to employees",
+        "Maintaining regulatory compliance"
+      ],
+      "decisions": [
+        {
+          "decision": "Eliminated Crystal Reports dependency",
+          "rationale": "Removed expensive licensing costs. Replaced with native .NET reporting capabilities."
+        },
+        {
+          "decision": "Implemented MSAL-based SSO",
+          "rationale": "Strengthened authentication with Azure AD. Removed custom credential management. Improved security posture."
+        },
+        {
+          "decision": "Migrated from on-premise to Azure Cloud",
+          "rationale": "Reduced infrastructure maintenance. Improved scalability and reliability. Enabled modern DevOps practices."
+        },
+        {
+          "decision": "Modernized from WebForms to .NET 6 + Angular 15",
+          "rationale": "Improved performance and maintainability. Modern SPA architecture with better user experience."
+        }
+      ],
+      "outcomes": [
+        "Cut load time from about 10 seconds to under 2 seconds",
+        "Replaced a licensed legacy reporting tool with 4 report templates",
+        "Delivered as the sole engineer",
+        "Secured with MSAL-based SSO"
+      ],
+      "improvements": [
+        "Add payslip download history tracking",
+        "Implement multi-language support",
+        "Add email delivery option for payslips",
+        "Create mobile-optimized views"
+      ],
+      "architecture": {
+        "overview": "Modernized payroll access with Azure-native authentication and simplified reporting.",
+        "components": [
+          "Authentication: MSAL + Azure AD for enterprise SSO",
+          "API Layer: .NET 6 services with role-based access control",
+          "Reporting: Native .NET PDF generation (no Crystal Reports)",
+          "Frontend: Angular 15 SPA with responsive design",
+          "Database: Azure SQL with encrypted PII data"
+        ],
+        "dataFlow": "Employee → MSAL SSO → Angular UI → .NET API → Azure SQL → PDF Generation → Secure Download"
+      }
+    },
+    {
+      "id": "inventory-management",
+      "title": "Inventory Management Tool",
+      "subtitle": "Enterprise-grade platform modernized for scale, reliability, and cost efficiency",
+      "technologies": [
+        ".NET Framework",
+        ".NET 6",
+        "Angular 12",
+        "Angular 15",
+        "Entity Framework",
+        "Azure SQL",
+        "Azure"
+      ],
+      "domain": "Enterprise · Cloud · Backend",
+      "category": "enterprise",
+      "tier": 2,
+      "visible": true,
+      "github": null,
+      "demo": null,
+      "summary": "Modernized legacy inventory systems to cloud-native architecture, achieving zero-downtime migration while reducing costs by 25%.",
+      "problem": "Legacy inventory systems struggled with scalability, deployment downtime, and rising infrastructure costs across enterprise operations.",
+      "constraints": [
+        "Zero-downtime migration requirements",
+        "High concurrency enterprise usage",
+        "Tight cost controls",
+        "Backward compatibility with existing workflows"
+      ],
+      "decisions": [
+        {
+          "decision": "Designed ASP.NET Core APIs using layered architecture",
+          "rationale": "Separated concerns (presentation, business, data) for maintainability. Enables independent testing and deployment of layers."
+        },
+        {
+          "decision": "Implemented cloud-native deployment patterns on Azure",
+          "rationale": "Azure App Service provides managed scaling, deployment slots for zero-downtime releases, and built-in monitoring."
+        },
+        {
+          "decision": "Optimized data access with Azure SQL read replicas",
+          "rationale": "Offloaded reporting queries from primary database, improving write performance and reducing contention."
+        },
+        {
+          "decision": "Enabled phased migration with API versioning",
+          "rationale": "Maintained backward compatibility while gradually migrating consumers. Reduced risk of breaking downstream systems."
+        }
+      ],
+      "outcomes": [
+        "Reduced infrastructure costs by 25% through right-sized cloud resources",
+        "Improved system scalability and long-term maintainability",
+        "Enabled safer releases with minimal operational disruption"
+      ],
+      "improvements": [
+        "Add distributed tracing for cross-service debugging",
+        "Implement circuit breakers for external dependencies",
+        "Migrate to event-driven architecture for real-time inventory updates",
+        "Add predictive analytics for demand forecasting"
+      ],
+      "architecture": {
+        "overview": "Migrated from monolithic .NET Framework on Windows VMs to modular .NET 6 services on Azure App Service.",
+        "components": [
+          "API Layer: ASP.NET Core REST APIs with JWT authentication",
+          "Background Jobs: Scheduled inventory sync and validation",
+          "Database: Azure SQL with read replicas for reporting workloads",
+          "Frontend: Angular 15 SPA with Material Design",
+          "CI/CD: Azure DevOps pipelines with automated testing"
+        ],
+        "dataFlow": "Angular SPA → Azure API Management → .NET 6 APIs → Azure SQL → Background Jobs → External Systems"
+      }
+    }
+  ],
+  "additionalProjects": {
+    "enterprise": [
+      {
+        "id": "accrual-management",
+        "title": "Accrual Management System",
+        "summary": "Modernized finance workflows and integrated data pipelines, improving forecast accuracy by 35% for large-scale operations.",
+        "technologies": [
+          ".NET Framework",
+          "Angular 12",
+          "MS SQL Server",
+          "Azure Data Factory"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "data-quality",
+        "title": "Data Quality Tool",
+        "summary": "Built validation workflows that reduced audit findings by 45% through improved data integrity monitoring.",
+        "technologies": [
+          ".NET MVC",
+          "MS SQL Server"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "phone-tracking",
+        "title": "Phone Tracking System",
+        "summary": "Asset management platform for tracking enterprise mobile devices across departments.",
+        "technologies": [
+          ".NET WebForms",
+          "Azure"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "vessel-performance",
+        "title": "Vessel Performance System",
+        "summary": "Maritime operations platform for monitoring vessel efficiency and fuel consumption.",
+        "technologies": [
+          "VB.NET",
+          "Azure",
+          "MS SQL Server"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "partner-approval",
+        "title": "Partner Approval System",
+        "summary": "Workflow automation for partner vetting and approval processes.",
+        "technologies": [
+          ".NET MVC",
+          "MS SQL Server"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "overtime-approval",
+        "title": "Overtime Pre-Approval System",
+        "summary": "HR workflow tool for managing overtime requests and approvals.",
+        "technologies": [
+          ".NET Framework",
+          "AngularJS",
+          "MS SQL Server"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "iems-exception",
+        "title": "IEMS Exception Management",
+        "summary": "Exception handling system for integrated energy management workflows.",
+        "technologies": [
+          ".NET WebForms",
+          "Oracle DB"
+        ],
+        "category": "enterprise"
+      },
+      {
+        "id": "home-loan",
+        "title": "Hom-e-loan",
+        "summary": "Home loan application processing and management system.",
+        "technologies": [
+          ".NET Core",
+          "Angular 13",
+          "SQL Server"
+        ],
+        "category": "enterprise"
+      }
+    ],
+    "academic": [
+      {
+        "id": "kanbas-lms",
+        "title": "Kanbas LMS",
+        "summary": "Complete LMS implementation demonstrating full-stack architecture and role-based user workflows.",
+        "technologies": [
+          "React",
+          "Node.js",
+          "Express",
+          "MongoDB"
+        ],
+        "category": "fullstack",
+        "github": "https://github.com/KartikJondhalekar"
+      },
+      {
+        "id": "cardbuddy",
+        "title": "CardBuddy",
+        "summary": "Android app for managing credit card benefits and rewards tracking.",
+        "technologies": [
+          "Android Studio",
+          "Java",
+          "Firebase"
+        ],
+        "category": "mobile"
+      },
+      {
+        "id": "olympedia",
+        "title": "Olympedia",
+        "summary": "Database-driven Olympics statistics platform with complex query optimization.",
+        "technologies": [
+          "Python",
+          "MySQL"
+        ],
+        "category": "data"
+      },
+      {
+        "id": "open-library",
+        "title": "Open Library Knowledge Miner",
+        "summary": "ML-powered system for extracting insights from Open Library book metadata.",
+        "technologies": [
+          "Python",
+          "Machine Learning"
+        ],
+        "category": "ai"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "World Wide Land Transfer",
+      "role": "AI Software Developer Intern",
+      "period": "Aug 2026 – Present",
+      "location": "Philadelphia, PA",
+      "impact": [
+        "Designed and launched a B2B and B2C title and escrow order platform as the sole developer, live since Dec 2026 for 10+ partner organizations and 1,000+ users, eliminating the need for a proposed 3-year external vendor contract",
+        "Wrote the Nest.js API and React UI on AWS (Lambda, API Gateway, Cognito, DynamoDB, RDS, S3, CloudFront, SES) with idempotent endpoints and RBAC-scoped views for clients and internal staff",
+        "Locked down access and data with SSO through Microsoft Entra ID limited to approved tenants, KMS encryption, WAF, audit logging, and GuardDuty scans of uploaded files, and covered core flows with Jest tests",
+        "Integrated DocuSign e-signing, CertifID wire instruction verification, Google Address Validation, and Google Maps property imagery, so clients sign documents and place orders that land directly in the title production system",
+        "Implemented deterministic title quote estimates from state, county, township, order category, and property attributes, plus a 90-day closing calendar for internal staff",
+        "Built an AI chatbot with Claude and a custom MCP server that answers title-industry and order questions, with role-based data scoping, prompt-injection filtering, and PII redaction",
+        "Developed a WPF desktop app in C# and .NET where staff chat with a custom MCP server about daily priorities, backlog, closings, and documents, and run order commands",
+        "Created a Next.js usage dashboard on AWS Lambda showing developers and stakeholders which features get used most",
+        "Automated report retrieval and task notifications through C# and .NET integrations on the SoftPro Select API: PACER and Patriot Search reports are pulled and recipients emailed when a task is created for them",
+        "Set up an AI email triage flow with Python, Power Automate, Microsoft Graph API, AI Hub text extraction, and MCP order lookups: each email is classified (wire, fax, closing, general), attached to its order, and routed to the escrow officer, with 98% accuracy across 120+ emails",
+        "Presented the platform to parent company and sub-company leadership, built a dedicated UI variant for the sub-company, and earned an extension from 3 to 6 months"
+      ]
+    },
+    {
+      "company": "KeelWorks Foundation",
+      "role": "Software Developer",
+      "period": "Feb 2026 – Aug 2026",
+      "location": "Boston, MA",
+      "impact": [
+        "Built a React and Node.js internal newsletter platform that lets non-technical Marketing Editors assemble, preview, validate, and export production-ready HTML newsletters, removing developer involvement from recurring content workflows",
+        "Implemented invite-based authentication with JWT, two-role access control (Admin and Marketing Editor), and user lifecycle states (Pending, Active, Suspended) using Express and MongoDB",
+        "Engineered a 3-panel block editor with drag-and-drop block management (dnd-kit), per-block configuration panels, debounced autosave, and template guardrails for approved fonts, colors, and layout widths",
+        "Partnered with the UX team and Product and Project managers to turn requirements into shipped features, using GitHub Copilot and Claude Code to accelerate delivery"
+      ]
+    },
+    {
+      "company": "Chevron (via LTIMindtree)",
+      "role": "Software Engineer",
+      "period": "Jun 2021 – Aug 2023",
+      "location": "Mumbai, India",
+      "impact": [
+        "Delivered finance and operations web applications in C#, .NET, Angular, and Azure SQL serving 50,000+ employees across Angola, Nigeria, and Republic of Congo, with multi-million dollar monthly accrual and invoice scope",
+        "Modernized legacy ASP.NET WebForms and VB.NET applications into .NET Web APIs with Angular frontends, backed by NUnit and Selenium tests, reducing production defects by 18%",
+        "Rebuilt the payslip portal as the sole engineer, cutting load time from about 10 seconds to under 2 seconds, and replaced a licensed legacy reporting tool with 4 report templates",
+        "Designed REST APIs using Entity Framework, LINQ, and SQL optimization, improving average API response times by 31%",
+        "Built Azure Service Bus producers and consumers for event-driven finance workflows, configured and debugged Azure Data Factory ETL pipelines, and wrote SQL against Oracle JDE F-tables",
+        "Secured applications with OAuth2, JWT, and MSAL-based SSO, and remediated SonarQube SAST and DAST findings",
+        "Defined CI/CD standards in Azure DevOps and GitHub Actions for bi-weekly releases, reducing manual deployment effort by 27%",
+        "Improved observability with Azure Monitor and Application Insights, reducing incident triage time by 22%",
+        "Practiced TDD with NUnit and Selenium and wrote Python scripts for data extraction and automation",
+        "Owned deployment workflows for containerized services using Docker and Kubernetes, supporting controlled rollouts and rollbacks",
+        "Provided L3 production support (about 2 incidents per month) against a 99.2% uptime target, reviewed code, and onboarded 6 to 8 engineers",
+        "Integrated the Azure OpenAI SDK into internal tooling to automate data queries and validation for finance users"
+      ]
+    },
+    {
+      "company": "LTI (Larsen & Toubro Infotech)",
+      "role": "Software Engineer",
+      "period": "Jan 2021 – Jun 2021",
+      "location": "Mumbai, India",
+      "impact": [
+        "Developed full-stack modules using Java, Spring Boot, ASP.NET Core MVC, Angular, React, and SQL Server for internal enterprise applications",
+        "Designed REST and GraphQL APIs with schemas, resolvers, and Apollo Client, supporting reusable business logic across layered and MVC architectures",
+        "Configured Jenkins CI pipelines for automated builds and test runs, and wrote JUnit, Mockito, NUnit, and Jest tests, reducing regressions by 19%",
+        "Integrated Kafka producers and consumers and Redis caching into backend services",
+        "Collaborated in Agile sprints, joining design discussions, code reviews, and production issue resolution"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "M.S. in Computer Science",
+    "school": "Northeastern University",
+    "location": "Boston, MA",
+    "gpa": "3.85/4.0",
+    "graduationDate": "Dec 2025",
+    "status": "Completed",
+    "startDate": "Sep 2023"
+  }
+}
